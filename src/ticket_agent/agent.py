@@ -1,6 +1,4 @@
 import json
-from pathlib import Path
-
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 from langgraph.graph import END, START, MessagesState, StateGraph
 
@@ -10,18 +8,14 @@ from langgraph.prebuilt import ToolNode, tools_condition
 
 from ticket_agent.config import Settings
 from ticket_agent.tools import search_knowledge_base
-from typing import NotRequired
 
-from ticket_agent.schemas import AgentResult
 from ticket_agent.prompts import loader
-
-
-class AgentState(MessagesState):
-    result: NotRequired[AgentResult]
+from ticket_agent.workflow.state import AgentState
+from ticket_agent.schemas import AgentResult
 
 def build_agent(
     settings: Settings,
-) -> CompiledStateGraph[AgentState, None, AgentState, AgentState,]:
+) -> CompiledStateGraph[AgentState, None, AgentState, AgentState]:
     model = ChatGroq(
         model=settings.llm_model,
         api_key=settings.groq_api_key,
