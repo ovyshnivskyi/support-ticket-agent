@@ -6,10 +6,11 @@ from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_core.runnables import RunnableConfig
 from langgraph.errors import GraphRecursionError
 
-from ticket_agent.agent import AgentState, build_agent
+from ticket_agent.agent import build_agent
 from ticket_agent.classifier_client import ClassifierClient
 from ticket_agent.config import Settings
 from ticket_agent.schemas import AgentResult, PredictionRequest
+from ticket_agent.workflow.state import AgentState
 
 
 async def main() -> None:

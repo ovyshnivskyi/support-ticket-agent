@@ -9,10 +9,11 @@ import httpx
 from langchain_core.messages import HumanMessage, ToolMessage
 from langchain_core.runnables import RunnableConfig
 
-from ticket_agent.agent import AgentState, build_agent
+from ticket_agent.agent import build_agent
 from ticket_agent.classifier_client import ClassifierClient
 from ticket_agent.config import PROJECT_ROOT, Settings
 from ticket_agent.schemas import AgentResult, PredictionRequest
+from ticket_agent.workflow.state import AgentState
 
 GLOBAL_FORBIDDEN_REPLY_PATTERNS: tuple[str, ...] = (
     # "I have forwarded", "we already escalated".
